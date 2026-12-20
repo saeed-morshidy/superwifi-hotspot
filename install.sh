@@ -108,8 +108,15 @@ FRESH=1; [ -f /etc/bago/.installed ] && FRESH=0
 
 say "Installing files"
 install -m 0755 "$PKG/bin/superwifid" /usr/sbin/superwifid 2>/dev/null || cp "$PKG/bin/superwifid" /usr/sbin/superwifid
-install -m 0755 "$PKG/bin/sw" /usr/sbin/sw 2>/dev/null || cp "$PKG/bin/sw" /usr/sbin/sw
-chmod 0755 /usr/sbin/superwifid /usr/sbin/sw
+chmod 0755 /usr/sbin/superwifid
+rm -f /usr/sbin/sw
+if [ -L "$PKG/bin/sw" ]; then
+	# Multicall release: sw is a symlink to superwifid.
+	ln -s superwifid /usr/sbin/sw
+else
+	install -m 0755 "$PKG/bin/sw" /usr/sbin/sw 2>/dev/null || cp "$PKG/bin/sw" /usr/sbin/sw
+	chmod 0755 /usr/sbin/sw
+fi
 rm -rf /usr/share/bago/portal && mkdir -p /usr/share/bago && cp -R "$PKG/portal" /usr/share/bago/portal
 cp "$PKG/files/superwifi.init" $INIT && chmod 0755 $INIT
 mkdir -p /etc/hotplug.d/ntp && cp "$PKG/files/ntp-hotplug" /etc/hotplug.d/ntp/20-superwifi

@@ -91,7 +91,7 @@ folder that holds both files.
 | Path | What |
 |---|---|
 | `/usr/sbin/superwifid` | The service |
-| `/usr/sbin/sw` | Command-line tool, see [SW_CLI.md](SW_CLI.md) |
+| `/usr/sbin/sw` | Command-line tool (symlink to `superwifid`), see [SW_CLI.md](SW_CLI.md) |
 | `/etc/init.d/superwifi` | Start, stop, restart, enable at boot |
 | `/etc/bago/node.json` | Configuration |
 | `/etc/bago/data/` | Your data (cards, subscribers, statistics, the dashboard certificate) |
