@@ -32,7 +32,7 @@ It shows the network it found and the device you are connected from, asks for yo
 > Only the device you ran the setup from can reach the router's management (SSH, LuCI, the dashboard).
 > Keep that device's Wi-Fi address fixed for this network: turn off "private / random Wi-Fi address" for it.
 
-When it finishes, open **https://10.0.0.2** (or https://admin.superwifi.lan) from the same device. The browser warns about the
+When it finishes, open **https://10.10.10.10** (or https://admin.superwifi.lan) from the same device. The browser warns about the
 certificate the first time: the router made its own certificate, so accept it once. See [DASHBOARD.md](DASHBOARD.md). LuCI
 stays where it was.
 
@@ -67,7 +67,7 @@ wget -qO- https://raw.githubusercontent.com/saeed-morshidy/superwifi-hotspot/mai
 wget -qO- https://raw.githubusercontent.com/saeed-morshidy/superwifi-hotspot/main/install.sh | sh -s -- --uninstall
 ```
 
-This stops the service and removes its files, its network rules and the `10.0.0.2` address. Your data stays in `/etc/bago` so a later install picks it up again. To delete the data as well:
+This stops the service and removes its files, its network rules and the dashboard address. Your data stays in `/etc/bago` so a later install picks it up again. To delete the data as well:
 
 ```sh
 wget -qO- https://raw.githubusercontent.com/saeed-morshidy/superwifi-hotspot/main/install.sh | sh -s -- --uninstall --purge
@@ -102,7 +102,7 @@ tar -xzf superwifi-linux-<cpu>.tar.gz -C /tmp && /tmp/superwifi/bin/superwifid i
 | `network.admin_macs` | Devices allowed to reach SSH, LuCI and the dashboard. Add more addresses here. |
 | `network.max_sessions` | How many devices may be online at once |
 | `network.lan_interface`, `network.lan_subnet` | The LAN the hotspot runs on (detected by the setup) |
-| `admin_listen`, `admin_hosts` | Dashboard address (`10.0.0.2:443`) and the names it answers to |
+| `admin_listen`, `admin_hosts` | Dashboard address (`10.10.10.10:443`) and the names it answers to |
 
 Packages, prices, cards, subscribers and the portal's look are managed from the dashboard, not from this file.
 

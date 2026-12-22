@@ -30,7 +30,7 @@ change. When you are ready, start the hotspot:
 sw setup
 ```
 
-It asks for your network name and a dashboard owner. When it finishes, open **https://10.0.0.2** from the same device.
+It asks for your network name and a dashboard owner. When it finishes, open **https://10.10.10.10** from the same device.
 
 > [!IMPORTANT]
 > After `sw setup`, SuperWiFi turns your LAN into a hotspot: every device on it must sign in with a card or a subscriber account before it
@@ -72,8 +72,8 @@ It asks for your network name and a dashboard owner. When it finishes, open **ht
   the old ones come back by themselves after 3 minutes.
 - **Team roles.** Owner, operator and viewer accounts.
 - **Arabic and English** dashboard, switchable at any time. Installable on your phone's home screen like an app.
-- **Local or remote.** Manage the network from the LAN at `https://10.0.0.2`, or from anywhere in **FAS (remote) mode**
-  when the network is linked to a SuperWiFi cloud account. See [docs/DASHBOARD.md](docs/DASHBOARD.md).
+- **Local or remote.** Manage the network from the LAN at `https://10.10.10.10`, or from anywhere when
+  the network is linked to a SuperWiFi cloud account. See [docs/DASHBOARD.md](docs/DASHBOARD.md).
 
 ### Under the hood
 - **Every decision is made on the router.** Sign-ins never wait for the internet or a server. If the cloud link drops,
@@ -112,7 +112,7 @@ How SuperWiFi stacks up against the best-known open-source captive portals, out 
 | Income, expenses and profit | ✅ | ❌ | ❌ | ❌ |
 | Card designer and A4 printing | ✅ | ❌ | ❌ | ❌ |
 | Team roles (owner, operator, viewer) | ✅ | ❌ | ❌ | ⚠️ |
-| Remote management from anywhere | ✅ optional FAS mode | ⚠️ build your own FAS | ⚠️ your RADIUS backend | ✅ central server |
+| Remote management from anywhere | ✅ optional cloud account | ⚠️ build your own FAS | ⚠️ your RADIUS backend | ✅ central server |
 | Arabic and English, right-to-left | ✅ dashboard and portal | ⚠️ edit the templates | ⚠️ edit the templates | ⚠️ edit the templates |
 | Actively developed | ✅ | ✅ | ⚠️ slow | ❌ marked defunct on the OpenWrt wiki |
 
@@ -144,7 +144,7 @@ Screenshots use demo data.
 
 - [Installation, upgrade and removal](docs/INSTALL.md)
 - [The `sw` command-line tool](docs/SW_CLI.md)
-- [Opening the dashboard: local and FAS (remote)](docs/DASHBOARD.md)
+- [Opening the dashboard: local, cloud and remote](docs/DASHBOARD.md)
 - [Detailed comparison](docs/COMPARISON.md)
 
 ## Quick commands

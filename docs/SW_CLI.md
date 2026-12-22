@@ -13,7 +13,8 @@ sw init "<network name>" [time_zone] [currency]
 sw admins set <username> [owner|operator|viewer]
 sw reload        (or: sw r)              re-check every online customer now
 sw flush                                 save usage counters to storage now
-sw sync                                  sync with the cloud now (FAS mode)
+sw backup [on | off]                     daily backup of the database on the router (off at first)
+sw sync                                  sync with the cloud now
 ```
 
 Add `--json` to any command for JSON output. A non-zero exit code means it failed.
@@ -36,7 +37,7 @@ sw status --json
 | `active_sessions` / `max_sessions` | Devices online now / the most allowed at once |
 | `last_flush` | Last time usage was saved to storage |
 | `entity` | Your network name |
-| `sync.mode` | `offline` for a router managed only locally, or the state of the cloud link in FAS mode |
+| `sync.mode` | `offline` for a router managed only locally, or the state of the cloud link |
 
 Pretty and filtered output on OpenWrt:
 
@@ -62,7 +63,7 @@ sw init "Sunrise WiFi" Africa/Cairo EGP
 - `time_zone` is an IANA name such as `Africa/Cairo`, `Asia/Riyadh`, `Europe/London`.
 - `currency` is a three-letter code such as `EGP`, `SAR`, `USD`.
 
-On a router linked to a cloud account (FAS mode) the network comes from the cloud and `sw init` is refused.
+On a router linked to a cloud account the network comes from the cloud and `sw init` is refused.
 
 ## `sw admins set`
 
@@ -103,7 +104,7 @@ use it before pulling the power cable.
 
 ## `sw sync`
 
-For routers linked to a cloud account (FAS mode): send pending changes and fetch new ones now instead of waiting for the
+For routers linked to a cloud account: send pending changes and fetch new ones now instead of waiting for the
 next cycle. On an offline router it does nothing.
 
 ## Service control
