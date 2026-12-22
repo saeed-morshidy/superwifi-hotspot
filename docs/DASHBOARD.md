@@ -75,6 +75,10 @@ Everything you do in FAS mode (cards, packages, subscribers, blocks, settings) r
 customers never depend on this link: sign-ins are always decided on the router, so they keep working if the internet or the
 cloud is down, and the router catches up when the link returns.
 
+**Looking after a router you are not near.** Under *Settings → Router status*, an owner can update the router, restart the
+service, or check and repair it, and sees how each request ended. A new version that does not work goes back to the old one
+by itself. A router that is off gets the request when it returns, within a day. This needs v11.3 or later on the router.
+
 ### Switching modes
 
 - **Settings → Connection mode → Switch to Local / Switch to FAS.**
