@@ -67,6 +67,9 @@ It asks for your network name and a dashboard owner. When it finishes, open **ht
 - **Finance.** Income from cards and subscribers, expenses (printing, hardware, repairs, fixed monthly costs), and **net profit**.
   Each card batch shows its own income, cost and profit.
 - **Archive, never lose history.** Old packages and batches are archived, not deleted, and stay in your reports.
+- **Themes.** Pick the look of the sign-in page from pictures, light or dark; the dashboard follows it.
+- **Wi-Fi settings.** Name, password, 2.4 and 5 GHz, channel, width, power and country. If the new settings do not work for you,
+  the old ones come back by themselves after 3 minutes.
 - **Team roles.** Owner, operator and viewer accounts.
 - **Arabic and English** dashboard, switchable at any time. Installable on your phone's home screen like an app.
 - **Local or remote.** Manage the network from the LAN at `https://10.0.0.2`, or from anywhere in **FAS (remote) mode**
@@ -80,6 +83,8 @@ It asks for your network name and a dashboard owner. When it finishes, open **ht
 - **Restart-proof.** Customers who were online are let back in automatically after a reboot or an update.
 - **Kernel-level speed limits** for every user, upload and download, with no slow user-space proxy.
 - **Flash friendly.** Hot counters live in memory and are written in batches, to protect the router's storage.
+- **Repairs itself.** A removed package, a changed firewall rule or a damaged database is noticed and put right, and
+  `sw doctor` explains anything that needs you.
 - **Clock safety.** Routers without a battery-backed clock refuse to start new cards until the time is confirmed, so validity
   periods are always right.
 - **Security by default.** HTTPS dashboard with a per-router certificate, hashed passwords, CSRF and DNS-rebinding protection,
