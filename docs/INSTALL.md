@@ -8,63 +8,57 @@
 - SSH access to the router **from the phone or laptop you will manage it with**, connected to the router's LAN
   (Wi-Fi or cable).
 
-> [!WARNING]
-> After installation, every device on the LAN has to sign in through the portal before it can browse, including your own.
-> Only the device you install from can reach the router's management (SSH, LuCI, the dashboard).
-> Keep your installing device's Wi-Fi address fixed for this network: turn off "private / random Wi-Fi address" for it.
-
-## Install
+## 1. Install
 
 ```sh
 wget -qO- https://raw.githubusercontent.com/saeed-morshidy/superwifi-hotspot/main/install.sh | sh
 ```
 
-The installer will:
+This downloads the build for your CPU, verifies its SHA-256 checksum, and installs the program with the OpenWrt packages it
+needs (`tc-full`, `ip-full`, `conntrack`, `kmod-ifb`, `kmod-sched-core`, `kmod-sched`). **Your network keeps working exactly
+as before**: no address, Wi-Fi, firewall or web server setting is changed, and nobody has to sign in yet.
 
-1. Check the router (OpenWrt, CPU type, memory).
-2. Install the OpenWrt packages SuperWiFi needs for traffic control (`tc-full`, `ip-full`, `conntrack`, `kmod-ifb`,
-   `kmod-sched-core`, `kmod-sched`).
-3. Download the build for your CPU from the latest release and verify its SHA-256 checksum.
-4. Install the service (`/etc/init.d/superwifi`), the `sw` tool and the customer portal.
-5. Write the configuration `/etc/bago/node.json` with your LAN settings, and lock management access to the device you
-   are connected from.
-6. Add the dashboard address **10.0.0.2** and the name **admin.superwifi.lan** on the LAN.
-7. Move the router's own web interface (LuCI) to the LAN address only (for example `https://192.168.1.1`), so the
-   dashboard can use `10.0.0.2`.
-8. Start the service, then ask for your **network name** and a **dashboard owner** (username and password, 8 to 72 characters).
-
-When it finishes, open **https://10.0.0.2** from the same device. The browser warns about the certificate the first time:
-the router made its own certificate, so accept it once. See [DASHBOARD.md](DASHBOARD.md).
-
-### Unattended install
-
-Every question can be answered in advance:
+## 2. Set up
 
 ```sh
-wget -qO- https://raw.githubusercontent.com/saeed-morshidy/superwifi-hotspot/main/install.sh | \
-  SW_NAME="Sunrise WiFi" SW_ADMIN_USER=owner SW_ADMIN_PASS='a-long-password' sh
+sw setup
 ```
 
-| Variable | Meaning | Default |
-|---|---|---|
-| `SW_NAME` | Network name shown to customers | asked, or `SuperWiFi` |
-| `SW_ADMIN_USER`, `SW_ADMIN_PASS` | First dashboard owner | asked |
-| `SW_ADMIN_MAC` | Device allowed to manage the router, e.g. `aa:bb:cc:dd:ee:ff` | the device you are connected from |
-| `SW_MAX_SESSIONS` | Devices online at the same time | `100` |
-| `SW_VERSION` | A given release, e.g. `v11.1` | latest |
+It shows the network it found and the device you are connected from, asks for your **network name** and a **dashboard owner**
+(username and password, 8 characters or more), and starts the hotspot after you say yes.
 
-`SW_ADMIN_MAC` is needed when you run the installer from a device the router cannot see on its LAN (for example over the WAN
-port); the installer stops and tells you so rather than lock everybody out.
+> [!WARNING]
+> From then on, every device on the LAN has to sign in through the portal before it can browse, including your own.
+> Only the device you ran the setup from can reach the router's management (SSH, LuCI, the dashboard).
+> Keep that device's Wi-Fi address fixed for this network: turn off "private / random Wi-Fi address" for it.
+
+When it finishes, open **https://10.0.0.2** (or https://admin.superwifi.lan) from the same device. The browser warns about the
+certificate the first time: the router made its own certificate, so accept it once. See [DASHBOARD.md](DASHBOARD.md). LuCI
+stays where it was.
+
+If the hotspot cannot start, the setup is taken back and the router is as it was before.
+
+### Without questions
+
+```sh
+echo 'a-long-password' | sw setup --yes --name "Sunrise WiFi" --admin-user owner --admin-mac aa:bb:cc:dd:ee:ff
+```
+
+`--admin-mac` is needed when you run it from a device the router cannot see on its LAN (for example over the WAN port).
+
+### Turn it off for a while
+
+`sw setup off` gives every device internet without a card. Your settings and data stay, and `sw setup` turns the hotspot on again.
 
 ## Upgrade
 
-Run the same command again. Your configuration, cards, subscribers, statistics and dashboard accounts are kept, and
+Run `sw update apply`, or the install command again. Your configuration, cards, subscribers, statistics and dashboard accounts are kept, and
 customers who were online are let back in automatically after the restart.
 
 To install a specific version:
 
 ```sh
-wget -qO- https://raw.githubusercontent.com/saeed-morshidy/superwifi-hotspot/main/install.sh | SW_VERSION=v11.1 sh
+wget -qO- https://raw.githubusercontent.com/saeed-morshidy/superwifi-hotspot/main/install.sh | SW_VERSION=v11.2 sh
 ```
 
 ## Uninstall
@@ -73,8 +67,7 @@ wget -qO- https://raw.githubusercontent.com/saeed-morshidy/superwifi-hotspot/mai
 wget -qO- https://raw.githubusercontent.com/saeed-morshidy/superwifi-hotspot/main/install.sh | sh -s -- --uninstall
 ```
 
-This stops the service, removes its files and network rules, removes the `10.0.0.2` address and restores LuCI's original
-listening addresses. Your data stays in `/etc/bago` so a later install picks it up again. To delete the data as well:
+This stops the service and removes its files, its network rules and the `10.0.0.2` address. Your data stays in `/etc/bago` so a later install picks it up again. To delete the data as well:
 
 ```sh
 wget -qO- https://raw.githubusercontent.com/saeed-morshidy/superwifi-hotspot/main/install.sh | sh -s -- --uninstall --purge
@@ -83,8 +76,11 @@ wget -qO- https://raw.githubusercontent.com/saeed-morshidy/superwifi-hotspot/mai
 ## Manual install
 
 Download `superwifi-linux-<cpu>.tar.gz` and `SHA256SUMS` from the [Releases](https://github.com/saeed-morshidy/superwifi-hotspot/releases)
-page, check the file with `sha256sum -c`, copy it to the router, and run `install.sh` there with `SW_BASE_URL` pointing to a
-folder that holds both files.
+page, check the file with `sha256sum -c`, copy it to the router, and run there:
+
+```sh
+tar -xzf superwifi-linux-<cpu>.tar.gz -C /tmp && /tmp/superwifi/bin/superwifid install superwifi-linux-<cpu>.tar.gz
+```
 
 ## Files on the router
 
@@ -105,7 +101,7 @@ folder that holds both files.
 |---|---|
 | `network.admin_macs` | Devices allowed to reach SSH, LuCI and the dashboard. Add more addresses here. |
 | `network.max_sessions` | How many devices may be online at once |
-| `network.lan_interface`, `network.lan_subnet` | The LAN the hotspot runs on (detected by the installer) |
+| `network.lan_interface`, `network.lan_subnet` | The LAN the hotspot runs on (detected by the setup) |
 | `admin_listen`, `admin_hosts` | Dashboard address (`10.0.0.2:443`) and the names it answers to |
 
 Packages, prices, cards, subscribers and the portal's look are managed from the dashboard, not from this file.
@@ -114,7 +110,8 @@ Packages, prices, cards, subscribers and the portal's look are managed from the 
 
 | Problem | What to do |
 |---|---|
-| `the service did not start` | `logread -e superwifid` shows why. |
+| Anything that looks wrong | `sw doctor` checks everything SuperWiFi depends on. It repairs its own parts by itself, and `sw doctor fix` asks before it changes the router's settings. |
+| The service does not start | `logread -e superwifid` shows why. |
 | New cards are refused right after a reboot | The router waits until its clock is confirmed by the internet time service (usually a few seconds). `sw status` shows `"clock_synced": true` when ready. Cards already in use keep working. |
 | You can't reach the dashboard or SSH | Only the devices in `network.admin_macs` can. Check that your device still uses the same Wi-Fi address, or connect by cable from that device. |
-| Customers don't see the sign-in page | Make sure they are on the LAN the installer detected, and that their device opens `http://` pages (the sign-in page appears for any plain web address). |
+| Customers don't see the sign-in page | Make sure they are on the LAN the setup detected, and that their device opens `http://` pages (the sign-in page appears for any plain web address). |

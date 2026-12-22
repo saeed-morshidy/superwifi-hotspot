@@ -23,13 +23,18 @@ SSH into your OpenWrt router **from the device you will manage it with** (phone 
 wget -qO- https://raw.githubusercontent.com/saeed-morshidy/superwifi-hotspot/main/install.sh | sh
 ```
 
-The installer picks the right build for your router, verifies its checksum, installs the few system packages it needs,
-asks for your network name and a dashboard owner, and starts the service. When it finishes, open
-**https://10.0.0.2** from the same device.
+The installer picks the right build for your router, verifies its checksum and installs the program. Your network does not
+change. When you are ready, start the hotspot:
+
+```sh
+sw setup
+```
+
+It asks for your network name and a dashboard owner. When it finishes, open **https://10.0.0.2** from the same device.
 
 > [!IMPORTANT]
-> SuperWiFi turns your LAN into a hotspot: every device on it must sign in with a card or a subscriber account before it
-> can browse. Management (SSH, LuCI, the dashboard) stays open only to the device you installed from.
+> After `sw setup`, SuperWiFi turns your LAN into a hotspot: every device on it must sign in with a card or a subscriber account before it
+> can browse. Management (SSH, LuCI, the dashboard) stays open only to the device you ran the setup from.
 > Read [docs/INSTALL.md](docs/INSTALL.md) before installing on a router that already serves people.
 
 | | |

@@ -5,6 +5,10 @@ it uses a private local channel that nothing on the network can reach.
 
 ```text
 sw [status]                              show the service state (default)
+sw setup                                 start the hotspot on a newly installed router
+sw setup off                             give every device internet without a card, keep the data
+sw doctor                                check everything SuperWiFi depends on
+sw doctor fix                            repair, asking before the router's own settings are changed
 sw init "<network name>" [time_zone] [currency]
 sw admins set <username> [owner|operator|viewer]
 sw reload        (or: sw r)              re-check every online customer now
@@ -12,12 +16,12 @@ sw flush                                 save usage counters to storage now
 sw sync                                  sync with the cloud now (FAS mode)
 ```
 
-Every command prints JSON. A non-zero exit code means it failed.
+Add `--json` to any command for JSON output. A non-zero exit code means it failed.
 
 ## `sw status`
 
 ```sh
-sw status
+sw status --json
 ```
 
 ```json
@@ -37,12 +41,19 @@ sw status
 Pretty and filtered output on OpenWrt:
 
 ```sh
-sw status | jsonfilter -e '@.engine.active_sessions'
+sw status --json | jsonfilter -e '@.engine.active_sessions'
 ```
+
+## `sw doctor`
+
+Checks the system packages, SuperWiFi's own files, DNS and DHCP, the router's firewall settings and the addresses. It also works
+when the service is down. What belongs to SuperWiFi is repaired automatically within a minute, for example a removed package
+or a changed firewall rule. A line marked `needs your yes` is about the router's own settings: `sw doctor fix` explains each one
+and asks before it changes it.
 
 ## `sw init`
 
-Creates your network the first time (the installer does this for you).
+Creates your network the first time (`sw setup` does this for you).
 
 ```sh
 sw init "Sunrise WiFi" Africa/Cairo EGP
