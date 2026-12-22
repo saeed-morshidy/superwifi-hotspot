@@ -6,7 +6,7 @@ it uses a private local channel that nothing on the network can reach.
 ```text
 sw [status]                              show the service state (default)
 sw init "<network name>" [time_zone] [currency]
-sw admin-add <username> [owner|operator|viewer]
+sw admins set <username> [owner|operator|viewer]
 sw reload        (or: sw r)              re-check every online customer now
 sw flush                                 save usage counters to storage now
 sw sync                                  sync with the cloud now (FAS mode)
@@ -53,13 +53,13 @@ sw init "Sunrise WiFi" Africa/Cairo EGP
 
 On a router linked to a cloud account (FAS mode) the network comes from the cloud and `sw init` is refused.
 
-## `sw admin-add`
+## `sw admins set`
 
 Creates a dashboard account, or **resets the password** of an existing one. The password is read from the keyboard
 (8 to 72 characters) and is never shown or stored in your shell history.
 
 ```sh
-sw admin-add sara operator
+sw admins set sara operator
 password: ********
 ```
 
@@ -71,13 +71,13 @@ Roles:
 | `operator` | daily work: packages, cards, subscribers, disconnect and block devices |
 | `viewer` | look only |
 
-Forgot the owner password? SSH into the router and run `sw admin-add <your-username> owner` again with a new password.
+Forgot the owner password? SSH into the router and run `sw admins set <your-username> owner` again with a new password.
 Every open dashboard session of that account is signed out.
 
 From a script:
 
 ```sh
-printf '%s\n' 'a-long-password' | sw admin-add owner owner
+printf '%s\n' 'a-long-password' | sw admins set owner owner
 ```
 
 ## `sw reload`

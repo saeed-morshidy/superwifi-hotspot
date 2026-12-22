@@ -141,7 +141,7 @@ Screenshots use demo data.
 
 ```sh
 sw status                       # is it running, how many online, is the clock trusted
-sw admin-add <username> owner   # add a dashboard owner, or reset a forgotten password
+sw admins set <username> owner   # add a dashboard owner, or reset a forgotten password
 /etc/init.d/superwifi restart   # restart the service
 ```
 

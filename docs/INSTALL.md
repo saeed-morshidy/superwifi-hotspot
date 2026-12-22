@@ -51,7 +51,7 @@ wget -qO- https://raw.githubusercontent.com/saeed-morshidy/superwifi-hotspot/mai
 | `SW_ADMIN_USER`, `SW_ADMIN_PASS` | First dashboard owner | asked |
 | `SW_ADMIN_MAC` | Device allowed to manage the router, e.g. `aa:bb:cc:dd:ee:ff` | the device you are connected from |
 | `SW_MAX_SESSIONS` | Devices online at the same time | `100` |
-| `SW_VERSION` | A given release, e.g. `v2026.12.19` | latest |
+| `SW_VERSION` | A given release, e.g. `v11.1` | latest |
 
 `SW_ADMIN_MAC` is needed when you run the installer from a device the router cannot see on its LAN (for example over the WAN
 port); the installer stops and tells you so rather than lock everybody out.
@@ -64,7 +64,7 @@ customers who were online are let back in automatically after the restart.
 To install a specific version:
 
 ```sh
-wget -qO- https://raw.githubusercontent.com/saeed-morshidy/superwifi-hotspot/main/install.sh | SW_VERSION=v2026.12.19 sh
+wget -qO- https://raw.githubusercontent.com/saeed-morshidy/superwifi-hotspot/main/install.sh | SW_VERSION=v11.1 sh
 ```
 
 ## Uninstall

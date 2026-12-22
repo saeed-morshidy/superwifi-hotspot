@@ -4,7 +4,7 @@
 #   wget -qO- https://raw.githubusercontent.com/saeed-morshidy/superwifi-hotspot/main/install.sh | sh
 #
 # Options (environment variables, all optional):
-#   SW_VERSION=v2026.12.19   install a given release instead of the latest
+#   SW_VERSION=v11.1   install a given release instead of the latest
 #   SW_NAME="My WiFi"        network name (asked interactively when missing)
 #   SW_ADMIN_MAC=aa:bb:...   device allowed to reach the router's management ports
 #   SW_ADMIN_USER / SW_ADMIN_PASS   first dashboard owner (asked interactively when missing)
@@ -194,7 +194,7 @@ $INIT start
 i=0; while [ ! -S $SOCK ] && [ $i -lt 30 ]; do sleep 1; i=$((i+1)); done
 [ -S $SOCK ] || die "the service did not start: run 'logread -e superwifid' to see why"
 
-STATUS=$(sw status 2>/dev/null || true)
+STATUS=$(sw status --json 2>/dev/null || true)
 ENTITY=$(printf '%s' "$STATUS" | jsonfilter -e '@.engine.entity' 2>/dev/null || true)
 if [ -z "$ENTITY" ]; then
 	NAME=${SW_NAME:-}
@@ -208,9 +208,9 @@ if [ $FRESH = 1 ] || [ -n "$U" ]; then
 	[ -n "$U" ] || ask U "Dashboard username:" || true
 	if [ -n "$U" ] && [ -z "$P" ]; then ask P "Dashboard password (8+ characters):" secret || true; fi
 	if [ -n "$U" ] && [ -n "$P" ]; then
-		printf '%s\n' "$P" | sw admin-add "$U" owner >/dev/null 2>&1 && say "Owner \"$U\" created" || warn "could not create the owner: run 'sw admin-add <username> owner'"
+		printf '%s\n' "$P" | sw admins set "$U" owner >/dev/null 2>&1 && say "Owner \"$U\" created" || warn "could not create the owner: run 'sw admins set <username> owner'"
 	else
-		warn "no dashboard owner yet: run 'sw admin-add <username> owner'"
+		warn "no dashboard owner yet: run 'sw admins set <username> owner'"
 	fi
 fi
 

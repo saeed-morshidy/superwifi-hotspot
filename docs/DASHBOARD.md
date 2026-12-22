@@ -44,12 +44,12 @@ Management access (dashboard, SSH and LuCI) is limited to known devices. To allo
    ```
 3. `/etc/init.d/superwifi restart`
 
-Then create an account for that person in **Settings → Admins** (or with `sw admin-add`, see [SW_CLI.md](SW_CLI.md)), choosing
+Then create an account for that person in **Settings → Admins** (or with `sw admins set`, see [SW_CLI.md](SW_CLI.md)), choosing
 owner, operator or viewer.
 
 ### Forgot the password
 
-SSH into the router and run `sw admin-add <username> owner`; it sets a new password for an existing account.
+SSH into the router and run `sw admins set <username> owner`; it sets a new password for an existing account.
 
 ## FAS (remote) mode
 
