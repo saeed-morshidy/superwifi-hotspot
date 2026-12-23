@@ -57,7 +57,7 @@ It asks for your network name and a dashboard owner. When it finishes, open **ht
 - **Prepaid cards.** Create up to 1,000 cards at once from a package (data, validity, speed, price), with 4 to 16 digit codes.
   Each card locks to the first device that uses it, so codes cannot be shared.
 - **Card designer and printing.** Drag the parts of the card, pick colours, frames and a background photo, choose
-  10 to 50 cards per A4 sheet, then print straight from the browser.
+  10 to 50 cards per A4 sheet, then print straight from the browser or share the cards as a PDF.
 - **Subscribers.** Accounts with several devices, a primary device, their own speed and data balance.
 - **Packages** with data quota, validity, download and upload speed, price, and a **weekly schedule**
   (for example, open only from 8 AM to midnight).

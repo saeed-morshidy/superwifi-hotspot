@@ -1,18 +1,19 @@
 # Opening the dashboard
 
-There are three ways in. The sign-in page has a toggle between those your network can use, and says when to use each. You can
-also switch later from **Settings → Connection mode**. The icon in the top bar shows which one you are in.
+There are two ways in. The sign-in page has a toggle between them when your network can use both, and says when to use each. You
+can also switch later from **Settings → Connection mode**. The icon in the top bar shows which one you are in.
 
-| | Local | Cloud | Remote |
-|---|---|---|---|
-| Where you are | On the router's network | On the router's network | Anywhere with internet |
-| Address | `https://10.10.10.10` or `https://admin.superwifi.lan` | The same | The SuperWiFi cloud dashboard |
-| Sign in with | A username on the router | Your SuperWiFi cloud account (email) | The same cloud account |
-| Needs internet | No | Yes | Yes |
-| Several networks | One router | All your networks | All your networks |
-| Numbers | Live from the router | At most about 30 seconds behind | At most about 30 seconds behind |
+| | Local | Remote |
+|---|---|---|
+| Where you are | On the router's network | Anywhere with internet |
+| Address | `https://10.10.10.10` or `https://admin.superwifi.lan` | https://superwifi.pages.dev |
+| Sign in with | A username on the router | Your SuperWiFi cloud account (email) |
+| Needs internet | No | Yes |
+| Several networks | One router | All your networks |
+| Numbers | Live from the router | Up to a minute behind; the page shows when the router last reported |
 
-A router without a cloud account shows only the local way. Before v11.5, Cloud was called *Local FAS* and Remote *FAS*.
+A router without a cloud account shows only the local way. Up to v11.6 the router's own page also had a third way, *Cloud*: use
+Remote instead, with the same account.
 
 ## Local mode
 
@@ -77,7 +78,7 @@ designs come back only from a backup.
 
 SSH into the router and run `sw admins set <username> owner`; it sets a new password for an existing account.
 
-## Cloud and remote
+## Remote mode
 
 With a cloud account you manage your network from anywhere, and several networks from one place. This is available for routers
 linked to a SuperWiFi cloud account. Contact us to link yours; a router installed with the one-line installer starts as a
@@ -85,11 +86,11 @@ local-only router and keeps working that way.
 
 How it works:
 
-1. Open the SuperWiFi cloud dashboard address you received.
+1. Open **https://superwifi.pages.dev**.
 2. If you are on your router's network, the page sends you straight to the router's own dashboard, which is the fastest.
    Anywhere else it stays on Remote.
 3. Sign in with your cloud account email and password.
-4. Pick the network you want to manage. **Switch network** in the top bar brings you back to the list.
+4. Pick the network you want to manage. The sign next to the network's name brings you back to the list, which has a search.
 
 Everything you do there (cards, packages, subscribers, blocks, settings) reaches the router within seconds. Your
 customers never depend on this link: sign-ins are always decided on the router, so they keep working if the internet or the
@@ -102,8 +103,8 @@ by itself. A router that is off gets the request when it returns, within a day. 
 ### Switching modes
 
 - Use the toggle on the sign-in page, or **Settings → Connection mode**.
-- Add `?mode=local` or `?mode=fas` to the cloud dashboard address to skip the automatic choice.
-- **Remote** appears on the router's own page after you opened the cloud dashboard once on that device.
+- Add `?mode=local` or `?mode=fas` to the remote dashboard's address to skip the automatic choice.
+- From v11.7, a router linked to a cloud account shows **Remote** on its own page by itself.
 
 ## Languages
 
