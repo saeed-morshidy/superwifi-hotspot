@@ -84,7 +84,10 @@ Each device of a subscriber has the full speed for itself. Turn on **One speed f
 it: a device that is alone gets all of it, and several that download at once get equal parts. A change works at once, without a new
 sign-in. This needs v11.11 or later on the router.
 
-A subscriber's page can also write their details as a message to copy or share.
+A subscriber's page can also write their details as a message to copy or share. With a phone number on the account (v11.12 or later)
+the message opens in their WhatsApp chat, ready to send. Turn on the password switch to put the password in it. The copy is kept
+encrypted, only owners and operators can open it, and each time is recorded. A password set before v11.12 cannot be shown until you
+change it.
 
 ## Remote mode
 
