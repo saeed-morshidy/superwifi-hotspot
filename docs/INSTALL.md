@@ -46,6 +46,19 @@ echo 'a-long-password' | sw setup --yes --name "Sunrise WiFi" --admin-user owner
 
 `--admin-mac` is needed when you run it from a device the router cannot see on its LAN (for example over the WAN port).
 
+### A router for a network of the cloud
+
+With a SuperWiFi cloud account there is nothing to type on the router. In the remote dashboard (https://superwifi.pages.dev) open
+**Settings → Install the router**, write the router's address on its network, and choose an account for the router's own page. You get
+one command that installs SuperWiFi and joins the router to your network. Run it from CMD or Terminal on a computer connected to
+the router, or paste its second form into an SSH session (PuTTY). The page says when the router is connected.
+
+The command holds a code that lasts two hours. It can be run again when the installation breaks off. This needs v11.8 or later.
+
+> [!WARNING]
+> A network has one router. When you run the command on a second one, the first loses its link to the cloud, and your cards,
+> subscribers and usage come down to the new one.
+
 ### Turn it off for a while
 
 `sw setup off` gives every device internet without a card. Your settings and data stay, and `sw setup` turns the hotspot on again.

@@ -100,6 +100,9 @@ cloud is down, and the router catches up when the link returns.
 service, or check and repair it, and sees how each request ended. A new version that does not work goes back to the old one
 by itself. A router that is off gets the request when it returns, within a day. This needs v11.3 or later on the router.
 
+**Installing or replacing a router.** Under *Settings → Install the router*, an owner gets one command that sets up a new router for
+the network, or puts it in the place of the old one. See [INSTALL.md](INSTALL.md#a-router-for-a-network-of-the-cloud).
+
 ### Switching modes
 
 - Use the toggle on the sign-in page, or **Settings → Connection mode**.

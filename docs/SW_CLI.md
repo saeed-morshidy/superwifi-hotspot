@@ -6,6 +6,7 @@ it uses a private local channel that nothing on the network can reach.
 ```text
 sw [status]                              show the service state (default)
 sw setup                                 start the hotspot on a newly installed router
+sw setup --link CODE                     join a network of the cloud, with a code from the remote dashboard
 sw setup off                             give every device internet without a card, keep the data
 sw doctor                                check everything SuperWiFi depends on
 sw doctor fix                            repair, asking before the router's own settings are changed
