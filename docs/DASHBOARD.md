@@ -78,6 +78,14 @@ designs come back only from a backup.
 
 SSH into the router and run `sw admins set <username> owner`; it sets a new password for an existing account.
 
+## Subscribers with several devices
+
+Each device of a subscriber has the full speed for itself. Turn on **One speed for all devices** beside the speed to have them share
+it: a device that is alone gets all of it, and several that download at once get equal parts. A change works at once, without a new
+sign-in. This needs v11.11 or later on the router.
+
+A subscriber's page can also write their details as a message to copy or share.
+
 ## Remote mode
 
 With a cloud account you manage your network from anywhere, and several networks from one place. This is available for routers
@@ -99,6 +107,10 @@ cloud is down, and the router catches up when the link returns.
 **Looking after a router you are not near.** Under *Settings → Router status*, an owner can update the router, restart the
 service, or check and repair it, and sees how each request ended. A new version that does not work goes back to the old one
 by itself. A router that is off gets the request when it returns, within a day. This needs v11.3 or later on the router.
+
+**Loading the data again.** If something on the router is missing or wrong, *Settings → Router status → Load the data again* makes it
+take its cards, subscribers, packages and settings from the cloud again. Usage stays as it is and nobody is disconnected. This needs
+v11.10 or later on the router.
 
 **Installing or replacing a router.** Under *Settings → Install the router*, an owner gets one command that sets up a new router for
 the network, or puts it in the place of the old one. See [INSTALL.md](INSTALL.md#a-router-for-a-network-of-the-cloud).
